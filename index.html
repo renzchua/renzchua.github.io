@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renz Ian F. Chua | Backend &amp; Web Developer</title>
+<meta name="description" content="Portfolio of Renz Ian F. Chua, BS Computer Science student at City College of Angeles: web apps, automation, mobile and computer-vision projects.">
+<meta name="theme-color" content="#0b0d14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renz Ian F. Chua | Portfolio">
+<meta property="og:description" content="BS Computer Science student building web apps, automation, mobile and computer-vision projects.">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='.55' stop-color='%2321d4fd'/%3E%3Cstop offset='1' stop-color='%23ff5ca8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0d14'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='url(%23g)'%3ERC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d14;--bg2:#10131d;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);
+--ink:#eef0f6;--muted:#9aa1b4;--c1:#7c5cff;--c2:#21d4fd;--c3:#ff5ca8;--grad:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.display{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+/* aurora background */
+.aurora{position:fixed;inset:-20vmax;z-index:-2;filter:blur(90px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;animation:float 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--c1);top:5%;left:5%}
+.aurora i:nth-child(2){background:var(--c2);top:30%;right:0;animation-delay:-7s;opacity:.7}
+.aurora i:nth-child(3){background:var(--c3);bottom:0;left:30%;animation-delay:-14s;opacity:.45}
+@keyframes float{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:1080px;padding:0 24px}
+.navin{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(11,13,20,.6);backdrop-filter:blur(14px)}
+.mono{font-family:"Space Grotesk";font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+.navin ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.navin ul a{display:block;padding:7px 13px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.navin ul a:hover{color:var(--ink);background:var(--glass2)}
+.navin .cta{background:var(--ink);color:var(--bg)!important}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;padding:90px 0 70px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 4px rgba(46,229,157,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(46,229,157,.05)}}
+h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:20px 0 18px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--glass);transition:.25s}
+.btn:hover{transform:translateY(-2px);background:var(--glass2)}
+.btn.main{background:var(--grad);border:0;color:#fff;box-shadow:0 10px 30px -10px rgba(124,92,255,.7)}
+.stats{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Space Grotesk";font-size:30px;line-height:1}
+.stats span{font-size:13px;color:var(--muted)}
+/* photo */
+.photo{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:4/5}
+.photo .ring{position:absolute;inset:-3px;border-radius:32px;background:var(--grad);animation:spin 8s linear infinite;filter:blur(.5px)}
+.photo .ring::after{content:"";position:absolute;inset:-30px;border-radius:50px;background:var(--grad);filter:blur(50px);opacity:.35;z-index:-1}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.photo .frame{position:absolute;inset:3px;border-radius:29px;overflow:hidden;background:linear-gradient(160deg,#1a1e2e,#0e1018);display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .init{font-family:"Space Grotesk";font-size:120px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{position:absolute;padding:9px 14px;border-radius:14px;background:rgba(16,19,29,.85);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px -12px #000}
+.badge.b1{left:-34px;top:16%}.badge.b2{right:-30px;bottom:14%}
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:16px 0;margin:10px 0 0}
+.track{display:flex;gap:44px;width:max-content;animation:slide 40s linear infinite;color:var(--muted);font-family:"Space Grotesk";font-size:18px;font-weight:500}
+.track span::before{content:"✦";margin-right:44px;color:var(--c2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:96px 0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(32px,4.5vw,46px);margin:8px 0 12px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 44px}
+/* projects */
+.projects{display:grid;gap:26px}
+.proj{position:relative;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:24px;background:var(--glass);backdrop-filter:blur(10px);overflow:hidden;transition:.35s}
+.proj:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.45);box-shadow:0 30px 60px -30px rgba(124,92,255,.45)}
+.proj.has-img{grid-template-columns:1.1fr .9fr}
+.proj .body{padding:32px}
+.role{display:inline-block;margin:-2px 0 12px;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.featured{display:inline-block;margin-right:10px;padding:3px 10px;border-radius:999px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em}
+.num{font-family:"Space Grotesk";font-size:14px;color:var(--muted)}
+.kind{display:inline-block;margin-left:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+.proj h3{font-size:26px;margin:10px 0 8px;line-height:1.2}
+.proj p{color:var(--muted);margin:0 0 14px}
+.proj ul{margin:0 0 18px;padding:0;list-style:none}
+.proj li{position:relative;padding-left:22px;margin:7px 0;font-size:15px}
+.proj li::before{content:"";position:absolute;left:0;top:.65em;width:9px;height:9px;border-radius:3px;background:var(--grad)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--ink)}
+.media{position:relative;background:#f5f6fa;display:grid;place-items:center;min-height:280px;border-left:1px solid var(--line);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:contain;display:block;transition:.5s}
+.proj:hover .media img{transform:scale(1.04)}
+.media .cap{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:8px;background:rgba(11,13,20,.85);color:#fff;font-size:12px}
+.thumbs{display:flex;gap:10px;margin-top:16px}.thumbs a{display:block;width:120px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:.25s}.thumbs a:hover{transform:translateY(-2px);border-color:var(--c2)}.thumbs img{display:block;width:100%;height:76px;object-fit:cover;object-position:top}.thumbs small{display:block;padding:4px 7px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.03)}
+.media.phone{padding:22px 0}.media.phone a{display:flex;justify-content:center;height:100%}.media.phone img{width:auto;max-height:420px;border-radius:22px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);border:6px solid #1b1d24}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.codelink{display:inline-flex;gap:6px;margin-top:16px;font-size:14px;font-weight:600;color:var(--c2);text-decoration:none}
+/* about grid */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(10px);padding:26px}
+.t-work{grid-column:span 4}.t-edu{grid-column:span 2}.t-skill{grid-column:span 3}.t-cert{grid-column:span 3}
+.tile h3{font-size:19px;margin:0 0 14px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}
+.line small{color:var(--muted);white-space:nowrap}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px}
+.chiplabel{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
+/* contact */
+.contact{text-align:center;border:1px solid var(--line);border-radius:30px;padding:70px 24px;background:radial-gradient(ellipse at top,rgba(124,92,255,.25),transparent 60%),var(--glass)}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+footer{padding:36px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:56px}.photo{order:-1;width:min(260px,70vw)}.badge{display:none}
+.proj.has-img{grid-template-columns:1fr}.media{border-left:0;border-top:1px solid var(--line)}
+.bento{grid-template-columns:1fr}.t-work,.t-edu,.t-skill,.t-cert{grid-column:auto}.navin ul li:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+
+<nav><div class="navin"><span class="mono">RC.</span>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a class="cta" href="#contact">Contact</a></li></ul></div></nav>
+
+<main class="wrap">
+<header class="hero">
+ <div class="reveal">
+  <span class="pill"><span class="dot"></span>BS Computer Science · City College of Angeles</span>
+  <h1><span class="g">Renz Ian</span> F. Chua<br><span style="font-size:.55em;line-height:1.2;display:block;margin-top:14px">Backend &amp; Web Developer · building software people actually use.</span></h1>
+  <p class="lead">Web applications for small businesses, workflow automation that saves hours of manual work, mobile apps and computer-vision systems.</p>
+  <div class="btns"><a class="btn main" href="#projects">View projects →</a><a class="btn" href="Renz-Chua-Resume.pdf" download>Download resume</a></div>
+  <div class="stats"><div><b>5</b><span>projects shipped</span></div><div><b>7×</b><span>Dean's Lister</span></div><div><b>8</b><span>certifications</span></div></div>
+ </div>
+ <div class="photo reveal" aria-label="Photo of Renz Ian F. Chua">
+  <div class="ring"></div>
+  <div class="frame"><img src="photo.jpg" alt="Renz Ian F. Chua" width="960" height="1200" fetchpriority="high" decoding="async" onerror="this.remove();document.getElementById('init').hidden=false"><span id="init" class="init" hidden>RC</span></div>
+  <div class="badge b1">🎓 Dean's Lister</div><div class="badge b2">⚡ Python · PHP · C</div>
+ </div>
+</header>
+</main>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+<span>Python</span><span>FastAPI</span><span>PHP · Laravel</span><span>JavaScript</span><span>MySQL · SQLite</span><span>C · Android</span><span>Firebase</span><span>Playwright</span><span>OpenCV · YOLO</span><span>Raspberry Pi</span><span>Cisco CCNA</span><span>Linux</span>
+<span>Python</span><span>FastAPI</span><span>PHP · Laravel</span><span>JavaScript</span><span>MySQL · SQLite</span><span>C · Android</span><span>Firebase</span><span>Playwright</span><span>OpenCV · YOLO</span><span>Raspberry Pi</span><span>Cisco CCNA</span><span>Linux</span>
+</div></div>
+
+<main class="wrap">
+<section id="projects">
+ <div class="reveal"><div class="kicker">Selected work</div><h2>Projects</h2><p class="sub">Real systems for real users: the problem, the solution, and the technology behind it.</p></div>
+ <div class="projects">
+
+  <article class="proj has-img reveal"><div class="body">
+   <span class="featured">★ Featured</span><span class="num">01</span><span class="kind">Web app · Desktop</span>
+   <h3>Pharmacy POS &amp; Inventory System</h3>
+   <div class="role">👥 Duo project · Backend Developer</div>
+   <p>A point-of-sale and inventory system for a family-owned pharmacy. It replaced an older Laravel system and installs as a Windows app: no server, no technical setup.</p>
+   <ul><li>Sales, stock, deliveries, payables, payroll, close-of-day and reports</li>
+   <li><b>Reads supplier invoices from a photo</b> with AI (Gemini), plus an offline OCR fallback that learns from corrections</li>
+   <li>Pricing rules the owner edits without code; safe migration from the old system</li>
+   <li>One-click installer and 135 automated tests</li></ul>
+   <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">htmx</span><span class="tag">SQLite</span><span class="tag">Gemini API</span><span class="tag">Inno Setup</span></div>
+   <div class="thumbs"><a href="assets/pharmacy-pos.jpg" target="_blank" rel="noopener"><img src="assets/pharmacy-pos.jpg" alt="POS selling screen" loading="lazy" decoding="async"><small>POS / selling</small></a><a href="assets/pharmacy-products.jpg" target="_blank" rel="noopener"><img src="assets/pharmacy-products.jpg" alt="Products and stock list" loading="lazy" decoding="async"><small>Products &amp; stock</small></a></div>
+  </div><div class="media" style="background:#f0f3f8"><a href="assets/pharmacy-dashboard.jpg" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="assets/pharmacy-dashboard.jpg" alt="Pharmacy POS dashboard: today's sales, profit, alerts and 14-day chart" width="1100" height="660" loading="lazy" decoding="async" style="object-fit:cover;object-position:top left"></a><span class="cap">Real UI · dashboard (demo data)</span></div></article>
+
+  <article class="proj reveal"><div class="body">
+   <span class="num">02</span><span class="kind">Automation · Data</span>
+   <h3>Refund Dispute Automation <span class="muted" style="font-size:16px;font-weight:500">(built at work)</span></h3>
+   <div class="role">👤 Solo project · Full-stack Developer</div>
+   <p>Every refund claim used to be found on a delivery-platform portal, typed into a claims system, disputed by email, followed up and logged by hand. The entire flow is now automated, with a person still approving every decision.</p>
+   <ul><li>Collects new claims, enters them and sends the dispute emails</li>
+   <li>Reads replies, classifies them as won, lost or unclear, and follows up</li>
+   <li>PIN-protected mobile dashboard with phone alerts</li>
+   <li>Pauses when the internet drops, checks every entry after saving, crash-safe files</li></ul>
+   <div class="tags"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Gmail API</span><span class="tag">Google Sheets API</span><span class="tag">Web dashboard</span></div>
+   <p class="note">Company, client and customer details are intentionally left out.</p>
+  </div></article>
+
+  <article class="proj has-img reveal"><div class="body">
+   <span class="num">03</span><span class="kind">Website · School project</span>
+   <h3>Webstaurant</h3>
+   <div class="role">👥 Group project · Backend Developer</div>
+   <p>A restaurant menu website where customers browse menus (e.g. Jollibee, Mang Inasal) and filter them by restaurant without reloading the page.</p>
+   <ul><li>Menu items, prices and photos stored in MySQL</li>
+   <li>Live filtering with AJAX and prepared statements for safe queries</li>
+   <li>Responsive Bootstrap layout and an About Us page</li></ul>
+   <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">jQuery / AJAX</span><span class="tag">Bootstrap 5</span></div>
+   <div class="thumbs"><a href="assets/webstaurant-about.jpg" target="_blank" rel="noopener"><img src="assets/webstaurant-about.jpg" alt="Webstaurant About Us page" loading="lazy" decoding="async"><small>About Us page</small></a></div>
+   <a class="codelink" data-repo="webstaurant" href="#" hidden>View code on GitHub →</a>
+  </div><div class="media" style="background:#fff"><a href="assets/webstaurant-home.jpg" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="assets/webstaurant-home.jpg" alt="Webstaurant home page: 'Where to eat?' hero, restaurant filter and menu cards" width="1100" height="773" loading="lazy" decoding="async" style="object-fit:cover;object-position:top"></a><span class="cap">Real UI · home page</span></div></article>
+
+  <article class="proj has-img reveal"><div class="body">
+   <span class="num">04</span><span class="kind">Computer vision · IoT</span>
+   <h3>CCA Smart Gate</h3>
+   <div class="role">👥 Group project · Backend Developer</div>
+   <p>A smart campus gate that opens only when a person's <b>face and vehicle plate</b> both match an authorized record, managed from a mobile app.</p>
+   <ul><li>YOLO face detection, then face matching (OpenCV fallback)</li>
+   <li>License-plate recognition combined with the face check within a time window</li>
+   <li>Auto-expiring visitor passes; access logs with snapshots</li>
+   <li>Raspberry Pi 4 with 4 USB cameras and servo-driven gate barriers</li></ul>
+   <div class="tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">REST API</span><span class="tag">SQLite</span><span class="tag">Android</span><span class="tag">Raspberry Pi</span></div>
+  </div><div class="media"><img src="assets/smartgate-wiring.jpg" width="1864" height="739" decoding="async" alt="Smart Gate wiring diagram: Raspberry Pi 4, USB cameras and servo gate barriers" loading="lazy"><span class="cap">Hardware wiring diagram</span></div></article>
+
+  <article class="proj has-img reveal"><div class="body">
+   <span class="num">05</span><span class="kind">Mobile app · School project</span>
+   <h3>PomoThink</h3>
+   <div class="role">👥 Group project · Backend Developer</div>
+   <p>An Android study app that pairs the Pomodoro technique with quick exercise breaks.</p>
+   <ul><li>Focus timer and a task list saved per user in the cloud</li>
+   <li>Exercise breaks with animated guides (push-ups, burpees, lunges, plank)</li>
+   <li>Accounts: sign up, login, password reset, profile photo</li></ul>
+   <div class="tags"><span class="tag">Java</span><span class="tag">Android Studio</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">MVVM</span></div>
+   <div class="thumbs"><a href="assets/pomothink-welcome.jpg" target="_blank" rel="noopener"><img style="object-position:50% 38%" src="assets/pomothink-welcome.jpg" alt="PomoThink welcome screen" loading="lazy" decoding="async"><small>Welcome</small></a><a href="assets/pomothink-login.jpg" target="_blank" rel="noopener"><img style="object-position:50% 42%" src="assets/pomothink-login.jpg" alt="PomoThink login screen" loading="lazy" decoding="async"><small>Login</small></a><a href="assets/pomothink-exercise.jpg" target="_blank" rel="noopener"><img style="object-position:50% 30%" src="assets/pomothink-exercise.jpg" alt="PomoThink exercise breaks screen" loading="lazy" decoding="async"><small>Exercise breaks</small></a></div>
+   <a class="codelink" data-repo="pomothink" href="#" hidden>View code on GitHub →</a>
+  </div><div class="media phone" style="background:linear-gradient(160deg,#ffecd2,#fcb69f)"><a href="assets/pomothink-timer.jpg" target="_blank" rel="noopener"><img src="assets/pomothink-timer.jpg" alt="PomoThink Pomodoro timer with to-do list" width="540" height="1155" loading="lazy" decoding="async"></a><span class="cap">Real UI · Pomodoro timer</span></div></article>
+ </div>
+</section>
+
+<section id="about">
+ <div class="reveal"><div class="kicker">Background</div><h2>About</h2><p class="sub">A Computer Science student who already works with real clients, and builds tools to do that work better.</p></div>
+ <div class="bento">
+  <div class="tile t-work reveal"><h3>💼 Work</h3>
+   <div class="line"><span><b>Data Entry Associate</b><br><span class="muted">Dagaz Management Consultancy · Remote, UK client (food delivery)</span></span><small>Dec 2025 – Present</small></div>
+   <p class="muted" style="margin:12px 0 0">Processes refund claims for 16+ restaurant branches: encoding, email disputes, follow-ups, and Excel and Google Sheets logs. Automated most of this workflow (Project 02).</p></div>
+  <div class="tile t-edu reveal"><h3>🎓 Education</h3>
+   <div class="line"><span><b>BS Computer Science</b><br><span class="muted">City College of Angeles</span></span><small>2023 –</small></div>
+   <div class="line"><span><b>STEM, Senior High</b><br><span class="muted">Holy Angel University</span></span><small>2021–23</small></div>
+   <div class="line"><span>Dean's Lister ×7 · Varsity table tennis</span></div></div>
+  <div class="tile t-skill reveal" id="skills"><h3>🛠 Skills</h3>
+   <div class="chiplabel">Programming &amp; web</div><div class="chips"><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">Bootstrap</span><span class="chip">C</span></div>
+   <div class="chiplabel">Data &amp; databases</div><div class="chips"><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Firebase</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Power Query</span></div>
+   <div class="chiplabel">Automation &amp; tools</div><div class="chips"><span class="chip">Playwright</span><span class="chip">Gmail / Sheets APIs</span><span class="chip">Git</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Claude AI</span></div>
+   <div class="chiplabel">Networking</div><div class="chips"><span class="chip">Cisco routing &amp; switching</span><span class="chip">VLANs</span><span class="chip">TCP/IP</span><span class="chip">DNS</span></div></div>
+  <div class="tile t-cert reveal"><h3>📜 Certifications</h3>
+   <div class="line"><span>Linux Essentials · Cisco NetAcad</span><small>Dec 2026</small></div>
+   <div class="line"><span>Claude 101, Claude Code 101, Claude Platform 101 · Anthropic</span><small>Nov 2026</small></div>
+   <div class="line"><span>Intro to AI Literacy &amp; Responsible Use</span><small>Sep 2026</small></div>
+   <div class="line"><span>CCNA: Enterprise Networking, Security &amp; Automation</span><small>Jun 2026</small></div>
+   <div class="line"><span>Cisco NetAcad Riders 2026</span><small>Mar – Apr 2026</small></div>
+   <div class="line"><span>CCNA: Switching, Routing &amp; Wireless Essentials</span><small>Mar 2026</small></div>
+   <div class="line"><span>CCNAv7: Introduction to Networks</span><small>Feb 2025</small></div>
+   <div class="line"><span>IT Essentials: PC Hardware &amp; Software</span><small>Jan 2024</small></div></div>
+ </div>
+</section>
+
+<section id="contact" class="reveal">
+ <div class="contact"><div class="kicker">Let's work together</div><h2>Let's build something great.</h2>
+ <p class="muted" style="max-width:520px;margin:0 auto 28px">Available for projects and collaboration. Emails are usually answered within the same day.</p>
+ <div class="btns" style="justify-content:center"><a class="btn main" href="mailto:renzianfchua43@gmail.com">renzianfchua43@gmail.com</a><a class="btn" href="Renz-Chua-Resume.pdf" download>Resume (PDF)</a></div></div>
+</section>
+</main>
+<footer>© 2026 Renz Ian F. Chua · Porac, Pampanga, Philippines</footer>
+
+<script>
+// GitHub username: fill in once the account exists -> "View code" links appear on PomoThink and Webstaurant
+const GITHUB_USER = "";
+if (GITHUB_USER) document.querySelectorAll(".codelink").forEach(a => { a.href = `https://github.com/${GITHUB_USER}/${a.dataset.repo}`; a.hidden = false; a.target = "_blank"; a.rel = "noopener"; });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
