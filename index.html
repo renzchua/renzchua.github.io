@@ -246,6 +246,16 @@ footer{padding:36px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 .cc .info{display:block;padding:13px 15px 15px}
 .cc .info b{display:block;font:600 15px "Space Grotesk",sans-serif;line-height:1.3}
 .cc .info small{display:block;margin-top:4px;color:var(--muted);font:500 12px "JetBrains Mono",monospace}
+
+/* now-playing chip (menu bar) with live equalizer bars driven by the music */
+.np{display:inline-flex;align-items:center;gap:9px;padding:6px 11px 6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--muted);font:500 12.5px "JetBrains Mono",monospace;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.np:hover,.np:focus-visible{color:var(--ink);border-color:rgba(33,212,253,.5);outline:none}
+.np .ic{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:linear-gradient(120deg,#5b3df0,#0a7ea3);color:#fff;font-size:10px}
+.np canvas{width:34px;height:18px;display:block}
+.np.on{color:var(--ink);border-color:rgba(46,229,157,.55)}
+.np .lbl b{color:var(--c2);font-weight:600}
+.navright{display:flex;align-items:center;gap:8px}
+@media (max-width:900px){.np .lbl{display:none}}
 </style>
 </head>
 <body>
@@ -254,7 +264,9 @@ footer{padding:36px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 
 <nav><div class="navin"><a class="logo g" href="#top" aria-label="Renz Chua, back to top">RC.</a>
 <ul><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#skills">Stack</a></li><li><a href="#certs">Certs</a></li><li><a href="#photos">Photos</a></li><li><a href="#contact">Contact</a></li></ul>
-<button class="kbtn" id="cmdBtn" aria-haspopup="dialog" aria-label="Open quick navigation (Ctrl+K)">Quick jump <kbd>Ctrl K</kbd></button></div></nav>
+<div class="navright"><button class="np" id="np" type="button" aria-pressed="false" aria-label="Play background music: Odyssey"><span class="ic" aria-hidden="true" id="npIc">▶</span><canvas id="npViz" width="68" height="36" aria-hidden="true"></canvas><span class="lbl">♪ <b>Odyssey</b>.mp3</span></button>
+<button class="kbtn" id="cmdBtn" aria-haspopup="dialog" aria-label="Open quick navigation (Ctrl+K)">Quick jump <kbd>Ctrl K</kbd></button></div></div></nav>
+<audio id="bgm" src="assets/audio/Odyssey.mp3" preload="auto" loop autoplay></audio>
 
 <main class="wrap" id="top">
 <header class="hero">
@@ -500,8 +512,8 @@ $("#copyEmail").addEventListener("click", async () => { const em = "renzianfchua
   const ALL = [["Projects", "#projects", "section"], ["Pharmacy POS & Inventory", "#projects", "project 01"], ["Refund Dispute Automation", "#flow", "project 02"],
     ["Webstaurant", "#projects", "project 03"], ["CCA Smart Gate", "#projects", "project 04"], ["PomoThink", "#projects", "project 05"],
     ["About", "#about", "section"], ["Skills", "#skills", "section"], ["Certifications", "#certs", "section"], ["Tech stack / tools", "#skills", "section"], ["Four modes (photos)", "#photos", "section"], ["Contact", "#contact", "section"],
-    ["Download resume", "Renz-Chua-Resume.pdf", "file"], ["Copy email", "copy", "action"]];
-  const go = it => { close(); if (it[1] === "copy") return $("#copyEmail").click(); if (it[1].endsWith(".pdf")) { const a = document.createElement("a"); a.href = it[1]; a.download = ""; a.click(); return; }
+    ["Download resume", "Renz-Chua-Resume.pdf", "file"], ["Copy email", "copy", "action"], ["Play / pause music", "music", "action"]];
+  const go = it => { close(); if (it[1] === "copy") return $("#copyEmail").click(); if (it[1] === "music") return $("#np").click(); if (it[1].endsWith(".pdf")) { const a = document.createElement("a"); a.href = it[1]; a.download = ""; a.click(); return; }
     let target = $(it[1]); if (it[2].startsWith("project")) { const n = it[2].slice(-2); target = [...document.querySelectorAll(".proj")].find(p => p.querySelector(".num")?.textContent === n) || target; }
     target.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); };
   function render() { const q = input.value.toLowerCase().trim(); items = ALL.filter(i => i[0].toLowerCase().includes(q) || i[2].includes(q)); sel = Math.min(sel, Math.max(0, items.length - 1));
@@ -569,6 +581,29 @@ $("#copyEmail").addEventListener("click", async () => { const em = "renzianfchua
   wrap.querySelectorAll("img").forEach(im => im.addEventListener("load", route)); setTimeout(route, 300); route();
   if (RM) $("#packet").remove();
   new IntersectionObserver(es => { const on = es[0].isIntersecting; try { on ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {} }).observe(wrap); })();
+
+/* background music: autoplay where allowed, otherwise on the first click / tap / key; live equalizer in the chip */
+(() => { const a = $("#bgm"), btn = $("#np"), ic = $("#npIc"), cv = $("#npViz"), g = cv.getContext("2d"); a.volume = .5;
+  let actx = null, an = null, data = null, raf = 0, userPaused = false;
+  // live analyser only on the real website (http/https); opened from a file the browser would mute it, so fall back to an animation
+  const LIVE = /^https?:$/.test(location.protocol);
+  function viz() { if (LIVE && !actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); const src = actx.createMediaElementSource(a); an = actx.createAnalyser(); an.fftSize = 64; src.connect(an); an.connect(actx.destination); data = new Uint8Array(an.frequencyBinCount); } catch (e) { an = null; } }
+    if (actx && actx.state === "suspended") actx.resume(); }
+  const grd = g.createLinearGradient(0, cv.height, 0, 0); grd.addColorStop(0, "#7c5cff"); grd.addColorStop(.6, "#21d4fd"); grd.addColorStop(1, "#ff5ca8");
+  function draw() { g.clearRect(0, 0, cv.width, cv.height); if (an) an.getByteFrequencyData(data); const t = performance.now();
+    for (let i = 0; i < 7; i++) { const v = an ? data[2 + i * 3] / 255 : .25 + .75 * Math.abs(Math.sin(t / 240 + i * .9) * Math.cos(t / 610 + i));
+      const h = Math.max(3, v * cv.height); g.fillStyle = grd; g.fillRect(i * 10, cv.height - h, 6, h); }
+    raf = requestAnimationFrame(draw); }
+  function idle() { cancelAnimationFrame(raf); g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 7; i++) g.fillRect(i * 10, cv.height - 3, 6, 3); }
+  const sync = () => { const on = !a.paused; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); ic.textContent = on ? "❚❚" : "▶";
+    btn.setAttribute("aria-label", (on ? "Pause" : "Play") + " background music: Odyssey"); if (on && !RM) { cancelAnimationFrame(raf); draw(); } else idle(); };
+  a.addEventListener("play", sync); a.addEventListener("pause", sync); idle();
+  btn.addEventListener("click", e => { e.stopPropagation(); viz(); if (a.paused) { userPaused = false; a.play().catch(() => {}); } else { userPaused = true; a.pause(); } });
+  const EV = ["pointerdown", "keydown", "touchstart"], stop = () => EV.forEach(ev => removeEventListener(ev, kick, true));
+  function kick() { if (userPaused || !a.paused) return; viz(); a.play().then(stop).catch(() => {}); }
+  EV.forEach(ev => addEventListener(ev, kick, true));
+  a.play().then(stop).catch(() => {});
+  })();
 </script>
 </body>
 </html>
